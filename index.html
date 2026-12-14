@@ -73,7 +73,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div id="app" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-label="Картинка крупно"><img alt=""></div>
 <script>
-const SALT=Uint8Array.from(atob("Vd3CIiuBVBOTk9AD4F7Tpg=="),c=>c.charCodeAt(0)),ITER=310000;
+const SALT=Uint8Array.from(atob("yvP3ZfTbWUQSL+HSrh3Qog=="),c=>c.charCodeAt(0)),ITER=310000;
 let KEY,D;
 async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:SALT,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}
 async function open(url){const r=await fetch(url);if(!r.ok)throw new Error("fetch "+url);const buf=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12))}
@@ -87,20 +87,7 @@ function copyBtn(id,label="Скопировать"){return `<button class="btn g
 const store={};let sid=0;function keep(t){const id="c"+(sid++);store[id]=t;return id}
 const ROUTE={visual:["видео из кадра","v"],lipsync:["говорит в кадр","l"],still:["фото","s"]};
 function render(){
- const d=D,c=d.character,v=d.voice,sb=d.storyboard;
- const shots=sb.shots.map(s=>{const r=ROUTE[s.route]||[s.route,""];return `<div class="shot" id="s${s.id}">
-  <div>${s.img?img(s.img,"Кадр "+s.id):`<div class="noimg">${s.start_ref?`Видео между кадрами:<br>начало — ${esc(s.start_ref)}<br>конец — ${esc(s.end_ref||"—")}`:"Опорного кадра пока нет"}</div>`}
-   ${s.audio?`<audio controls preload="none" data-m="${s.audio}"></audio>`:""}</div>
-  <div><h3 style="margin-top:0">Кадр ${s.id} <span class="tag ${r[1]}">${r[0]}</span> <span class="tag">${s.duration} с</span></h3>
-   <p style="margin:0 0 8px">${esc(s.action)}</p>
-   <div class="kv">${s.dialogue?`<b>Реплика</b><span>${esc(s.dialogue)}</span>`:""}${s.voice_line?`<b>Голос поверх</b><span>${esc(s.voice_line)}</span>`:""}
-   ${s.audio_text&&!s.dialogue&&!s.voice_line?`<b>Озвучка</b><span>${esc(s.audio_text)}</span>`:""}
-   <b>План</b><span>${esc(s.framing)} · ${esc(s.lens)} · ${esc(s.camera)}</span><b>Эмоция</b><span>${esc(s.emotion)} (${s.intensity}/10)</span>
-   <b>Свет</b><span>${esc(s.lighting)}</span>${s.props&&s.props.length?`<b>Реквизит</b><span>${s.props.map(esc).join(", ")}</span>`:""}</div>
-   ${s.image_prompt_full?`<details><summary>Промпт картинки (полный, как уходит в nano-banana)</summary><pre>${esc(s.image_prompt_full)}</pre><div style="margin-top:6px">${copyBtn(keep(s.image_prompt_full))}</div></details>`:""}
-   ${s.video_prompt?`<details><summary>Промпт видео (Kling / Seedance)</summary><pre>${esc(s.video_prompt)}</pre><div style="margin-top:6px">${copyBtn(keep(s.video_prompt))}</div></details>`:""}
-  </div></div>`}).join("");
- const props=Object.entries(d.props).map(([k,p])=>`<div class="card"><h3 style="margin-top:0">${esc(p.name)}</h3><div class="cap">${esc(k)}</div><p style="font-size:14px">${esc(p.description)}</p></div>`).join("");
+ const d=D,c=d.character,v=d.voice;
  const curlImg=`curl -s https://api.reapi.ai/v1/images/generations \\
   -H "Authorization: Bearer $REAPI_KEY" -H "Content-Type: application/json" \\
   -d '{"model":"nano-banana-2.1","prompt":"<промпт кадра>","image_urls":["<публичная ссылка на референс>"],"aspect_ratio":"16:9","resolution":"2k"}'
@@ -115,14 +102,14 @@ curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
   -H "xi-api-key: $ELEVENLABS_KEY" -H "Content-Type: application/json" -o line.mp3 \\
   -d '{"model_id":"eleven_v3","text":"[excited] Так-так-так-так… готово!","voice_settings":{"stability":0.0}}'`;
  document.getElementById("app").innerHTML=`<div class="wrap">
- <header class="top">${img(d.hero,"БубOkko")}<div><h1>БубOkko: всё для видео</h1><p>Пилот «Кружок с БубOkko», эп. 1 — сценарий, брендбук, промпты, голос, кадры и доступы. Обновлено ${esc(d.built)}.</p>
+ <header class="top">${img(d.hero,"БубOkko")}<div><h1>БубOkko: всё для видео</h1><p>Пилот «Кружок с БубOkko», эп. 1 — вводные: сценарий, брендбук, промпт, голос, референсы, правки и доступы. Обновлено ${esc(d.built)}.</p>
  <div class="copyrow" style="margin-top:10px">${(d.files||[]).map(f=>`<button class="btn ghost" data-dl="${f.src}" data-name="${esc(f.name)}">⬇ ${esc(f.name.replace("БубOkko — ",""))}</button>`).join("")}</div></div></header>
- <nav id="nav"><a href="#how">Как сделать видео</a><a href="#keys">Ключ и голос</a><a href="#char">Персонаж и промпт</a><a href="#bible">Брендбук</a><a href="#script">Сценарий</a><a href="#edits">Правки и видео</a><a href="#board">Раскадровка</a><a href="#home">Квартира и реквизит</a></nav>
+ <nav id="nav"><a href="#how">Как сделать видео</a><a href="#keys">Ключ и голос</a><a href="#char">Персонаж и промпт</a><a href="#bible">Брендбук</a><a href="#script">Сценарий</a><a href="#edits">Видео и правки</a></nav>
 
  <section id="how"><h2>Как сделать видео</h2>
  <div class="card soft"><ol class="steps">
   <li><b>Образ.</b> В каждую картинку — референсы персонажа (раздел «Персонаж») и описание из промпта. Персонаж один и тот же во всех кадрах: три глаза в ряд, сине-фиолетовый мех (не розовый), лапки-варежки.</li>
-  <li><b>Сценарий → кадры.</b> Режиссёрский разбор по сценарию и правкам — раздел «Раскадровка»: 23 кадра первой половины, до «…вот, смотри».</li>
+  <li><b>Сценарий → кадры.</b> Разбить сценарий на кадры с учётом правок клиента: план, камера, эмоция, действие, реплика.</li>
   <li><b>Голос.</b> ElevenLabs, голос <code>${esc(v.id)}</code>, модель eleven_v3, теги эмоций в квадратных скобках ([excited], [laughs]) — их не произносит.</li>
   <li><b>Опорные кадры.</b> reapi.ai, модель nano-banana-2.1 (запасная — doubao-seedream-5-0-pro). Каждый кадр проверяется глазами (или VLM) до видео: образ, реквизит, эмоция.</li>
   <li><b>Видео.</b> Только из утверждённого кадра. Без речи — kling-3-0 (первый и последний кадр, 3–15 с). Говорит в кадр — doubao-seedance-2.0-official с mp3 озвучки. Фото-кадры — просто картинка с наездом камеры при монтаже.</li>
@@ -164,18 +151,13 @@ curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
 
  <section id="script"><h2>Сценарий</h2>${(d.files||[]).filter(f=>/сценарий/.test(f.name)).map(f=>`<p><button class="btn" data-dl="${f.src}" data-name="${esc(f.name)}">⬇ Скачать сценарий (.docx)</button></p>`).join("")}<div class="card text">${esc(d.script)}</div></section>
 
- <section id="edits"><h2>Правки клиента и видео, к которым они относились</h2>
+ <section id="edits"><h2>Готовое видео и правки к нему</h2>
+ ${d.draft?`<div class="card soft"><video controls preload="metadata" playsinline data-m="${d.draft.src}" style="width:100%;border-radius:10px;background:#000"></video><div class="cap">${esc(d.draft.name)} · сжатая копия для просмотра, оригинал в 720p — <a href="${esc(d.draft.original)}" target="_blank" rel="noopener">Яндекс Диск</a></div></div>`:""}
+ <h3>Комментарии клиента</h3><div class="card text">${esc(d.edits)}</div>
+ <h3>Референсные видео</h3>
  <div class="grid big">${d.videos.map(x=>`<div><video controls preload="none" playsinline data-m="${x.src}"></video><div class="cap">${esc(x.name)}</div></div>`).join("")}</div>
- <h3>Комментарии</h3><div class="card text">${esc(d.edits)}</div></section>
+ </section>
 
- <section id="board"><h2>Раскадровка: ${esc(sb.title||"")}</h2>
- <p class="text" style="color:var(--muted)">${esc(sb.logline||"")} · формат ${esc(sb.aspect||"16:9")} · ${sb.shots.length} кадров. Кадры — черновые опорные картинки, ещё не утверждены; видео пока не делали.</p>
- ${shots}</section>
-
- <section id="home"><h2>Квартира и реквизит</h2>
- <h3>Варианты квартиры</h3>
- <div class="grid big">${d.variants.map(x=>`<div>${img(x.img,x.name)}<div class="cap">${esc(x.name)}</div></div>`).join("")}</div>
- <h3>Реквизит — один вид во всех кадрах</h3><div class="grid">${props}</div></section>
  </div>`;
  document.getElementById("lock").remove();const app=document.getElementById("app");app.hidden=false;
  const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;try{el.src=await media(el.dataset.m)}catch(x){}}),{rootMargin:"600px"});
