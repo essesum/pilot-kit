@@ -73,7 +73,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div id="app" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-label="Картинка крупно"><img alt=""></div>
 <script>
-const SALT=Uint8Array.from(atob("TNeeXRsr92abfTiDWM8Qng=="),c=>c.charCodeAt(0)),ITER=310000;
+const SALT=Uint8Array.from(atob("Vd3CIiuBVBOTk9AD4F7Tpg=="),c=>c.charCodeAt(0)),ITER=310000;
 let KEY,D;
 async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:SALT,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}
 async function open(url){const r=await fetch(url);if(!r.ok)throw new Error("fetch "+url);const buf=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12))}
@@ -115,7 +115,8 @@ curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
   -H "xi-api-key: $ELEVENLABS_KEY" -H "Content-Type: application/json" -o line.mp3 \\
   -d '{"model_id":"eleven_v3","text":"[excited] Так-так-так-так… готово!","voice_settings":{"stability":0.0}}'`;
  document.getElementById("app").innerHTML=`<div class="wrap">
- <header class="top">${img(d.hero,"БубOkko")}<div><h1>БубOkko: всё для видео</h1><p>Пилот «Кружок с БубOkko», эп. 1 — сценарий, брендбук, промпты, голос, кадры и доступы. Обновлено ${esc(d.built)}.</p></div></header>
+ <header class="top">${img(d.hero,"БубOkko")}<div><h1>БубOkko: всё для видео</h1><p>Пилот «Кружок с БубOkko», эп. 1 — сценарий, брендбук, промпты, голос, кадры и доступы. Обновлено ${esc(d.built)}.</p>
+ <div class="copyrow" style="margin-top:10px">${(d.files||[]).map(f=>`<button class="btn ghost" data-dl="${f.src}" data-name="${esc(f.name)}">⬇ ${esc(f.name.replace("БубOkko — ",""))}</button>`).join("")}</div></div></header>
  <nav id="nav"><a href="#how">Как сделать видео</a><a href="#keys">Ключ и голос</a><a href="#char">Персонаж и промпт</a><a href="#bible">Брендбук</a><a href="#script">Сценарий</a><a href="#edits">Правки и видео</a><a href="#board">Раскадровка</a><a href="#home">Квартира и реквизит</a></nav>
 
  <section id="how"><h2>Как сделать видео</h2>
@@ -161,7 +162,7 @@ curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
  <div class="grid">${d.slides.map(s=>`<div>${img(s.img,"Слайд "+s.n)}<div class="cap">${s.n}</div></div>`).join("")}</div>
  </section>
 
- <section id="script"><h2>Сценарий</h2><div class="card text">${esc(d.script)}</div></section>
+ <section id="script"><h2>Сценарий</h2>${(d.files||[]).filter(f=>/сценарий/.test(f.name)).map(f=>`<p><button class="btn" data-dl="${f.src}" data-name="${esc(f.name)}">⬇ Скачать сценарий (.docx)</button></p>`).join("")}<div class="card text">${esc(d.script)}</div></section>
 
  <section id="edits"><h2>Правки клиента и видео, к которым они относились</h2>
  <div class="grid big">${d.videos.map(x=>`<div><video controls preload="none" playsinline data-m="${x.src}"></video><div class="cap">${esc(x.name)}</div></div>`).join("")}</div>
@@ -179,7 +180,7 @@ curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
  document.getElementById("lock").remove();const app=document.getElementById("app");app.hidden=false;
  const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;try{el.src=await media(el.dataset.m)}catch(x){}}),{rootMargin:"600px"});
  app.querySelectorAll("[data-m]").forEach(el=>io.observe(el));
- app.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard.writeText(store[b.dataset.copy]);const t=b.textContent;b.textContent="Скопировано";setTimeout(()=>b.textContent=t,1200)}
+ app.addEventListener("click",async e=>{const dl=e.target.closest("[data-dl]");if(dl){const t=dl.textContent;dl.textContent="Готовлю…";const a=document.createElement("a");a.href=await media(dl.dataset.dl);a.download=dl.dataset.name;document.body.appendChild(a);a.click();a.remove();dl.textContent=t;return}const b=e.target.closest("[data-copy]");if(b){navigator.clipboard.writeText(store[b.dataset.copy]);const t=b.textContent;b.textContent="Скопировано";setTimeout(()=>b.textContent=t,1200)}
   const z=e.target.closest("img.zoom");if(z&&z.src){const lb=document.getElementById("lb");lb.querySelector("img").src=z.src;lb.classList.add("on")}});
  document.getElementById("lb").onclick=()=>document.getElementById("lb").classList.remove("on");
  document.getElementById("show").onclick=e=>{const k=document.getElementById("rk");const on=k.dataset.on!=="1";k.textContent=on?d.reapi_key:"••••••••••••••••••••";k.dataset.on=on?"1":"0";e.target.textContent=on?"Скрыть":"Показать"};
