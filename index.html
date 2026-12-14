@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>БубOkko — всё для видео</title>
+<style>
+:root{--ink:#17162a;--muted:#6b6880;--line:#e7e4f3;--bg:#fff;--soft:#f6f4fd;--accent:#6A5CE0;--accent2:#2bc4b4;--warn:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,sans-serif;color:var(--ink);background:var(--bg)}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:24px;margin:36px 0 12px}
+h3{font-size:16px;margin:20px 0 8px}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+/* lock */
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 70% -10%,#ece8ff,transparent),#fff}
+#lock form{width:min(360px,100%);display:grid;gap:12px;text-align:center}
+#lock .blob{width:92px;height:92px;margin:0 auto 8px;border-radius:46% 54% 50% 50%/55% 55% 45% 45%;background:var(--accent);position:relative;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08)}
+#lock .blob i{position:absolute;top:30px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--accent2)}
+#lock .blob i:nth-child(1){left:22px}#lock .blob i:nth-child(2){left:38px}#lock .blob i:nth-child(3){left:54px}
+input[type=password]{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;width:100%}
+button,.btn{font:inherit;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent)}
+#err{color:var(--warn);font-size:14px;min-height:20px}
+/* header */
+header.top{display:flex;gap:20px;align-items:center;padding:28px 0 18px}
+header.top img{width:96px;height:96px;object-fit:cover;border-radius:18px;background:var(--soft)}
+header.top p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;padding:12px 10px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{color:var(--accent);border-color:var(--accent)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.soft{background:var(--soft);border-color:transparent}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.grid img,.grid video{width:100%;border-radius:10px;display:block;background:var(--soft)}
+.cap{font-size:13px;color:var(--muted);margin-top:6px}
+pre,.pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border-radius:10px;padding:12px;margin:0;max-height:420px;overflow:auto}
+.text{white-space:pre-wrap;max-width:820px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px}
+.kv b{color:var(--muted);font-weight:500}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+code.k{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:8px 10px;border-radius:8px;word-break:break-all}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-right:4px}
+.tag.v{background:#e5f8f5;color:#0f766e}.tag.l{background:#fdeef3;color:#be185d}.tag.s{background:#fff4e0;color:#b45309}
+.shot{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.shot img{width:100%;border-radius:10px;background:var(--soft);aspect-ratio:16/9;object-fit:cover}
+.shot .noimg{aspect-ratio:16/9;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+details{margin-top:8px}summary{cursor:pointer;font-size:14px;color:var(--accent)}
+audio{width:100%;margin-top:8px;height:34px}
+ol.steps{padding-left:20px}ol.steps li{margin:6px 0}
+ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
+.lb{position:fixed;inset:0;background:rgba(20,18,40,.9);display:none;place-items:center;z-index:20;padding:20px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb.on{display:grid}
+@media (max-width:760px){.shot{grid-template-columns:1fr}header.top img{width:64px;height:64px}h1{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){.blob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}}
+</style>
+</head>
+<body>
+<div id="lock">
+  <form id="f">
+    <div class="blob" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>БубOkko</h1>
+    <p style="margin:0;color:var(--muted)">Всё для видео по сценарию. Введите пароль.</p>
+    <input id="pw" type="password" placeholder="Пароль" autocomplete="current-password" autofocus aria-label="Пароль">
+    <button id="go">Открыть</button>
+    <div id="err" role="alert"></div>
+  </form>
+</div>
+<div id="app" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-label="Картинка крупно"><img alt=""></div>
+<script>
+const SALT=Uint8Array.from(atob("TNeeXRsr92abfTiDWM8Qng=="),c=>c.charCodeAt(0)),ITER=310000;
+let KEY,D;
+async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:SALT,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}
+async function open(url){const r=await fetch(url);if(!r.ok)throw new Error("fetch "+url);const buf=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12))}
+const cache={};
+async function media(ref){if(!ref)return"";if(cache[ref])return cache[ref];const[id,mime]=ref.split(":");cache[ref]=URL.createObjectURL(new Blob([await open("m/"+id+".bin")],{type:mime}));return cache[ref]}
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const err=document.getElementById("err"),btn=document.getElementById("go");err.textContent="";btn.disabled=true;btn.textContent="Открываю…";
+ try{KEY=await derive(document.getElementById("pw").value);D=JSON.parse(new TextDecoder().decode(await open("d.bin")));render()}catch(x){err.textContent="Неверный пароль";btn.disabled=false;btn.textContent="Открыть"}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const img=(ref,alt,cls="")=>ref?`<img data-m="${ref}" alt="${esc(alt)}" class="${cls} zoom" loading="lazy">`:"";
+function copyBtn(id,label="Скопировать"){return `<button class="btn ghost" data-copy="${id}">${label}</button>`}
+const store={};let sid=0;function keep(t){const id="c"+(sid++);store[id]=t;return id}
+const ROUTE={visual:["видео из кадра","v"],lipsync:["говорит в кадр","l"],still:["фото","s"]};
+function render(){
+ const d=D,c=d.character,v=d.voice,sb=d.storyboard;
+ const shots=sb.shots.map(s=>{const r=ROUTE[s.route]||[s.route,""];return `<div class="shot" id="s${s.id}">
+  <div>${s.img?img(s.img,"Кадр "+s.id):`<div class="noimg">${s.start_ref?`Видео между кадрами:<br>начало — ${esc(s.start_ref)}<br>конец — ${esc(s.end_ref||"—")}`:"Опорного кадра пока нет"}</div>`}
+   ${s.audio?`<audio controls preload="none" data-m="${s.audio}"></audio>`:""}</div>
+  <div><h3 style="margin-top:0">Кадр ${s.id} <span class="tag ${r[1]}">${r[0]}</span> <span class="tag">${s.duration} с</span></h3>
+   <p style="margin:0 0 8px">${esc(s.action)}</p>
+   <div class="kv">${s.dialogue?`<b>Реплика</b><span>${esc(s.dialogue)}</span>`:""}${s.voice_line?`<b>Голос поверх</b><span>${esc(s.voice_line)}</span>`:""}
+   ${s.audio_text&&!s.dialogue&&!s.voice_line?`<b>Озвучка</b><span>${esc(s.audio_text)}</span>`:""}
+   <b>План</b><span>${esc(s.framing)} · ${esc(s.lens)} · ${esc(s.camera)}</span><b>Эмоция</b><span>${esc(s.emotion)} (${s.intensity}/10)</span>
+   <b>Свет</b><span>${esc(s.lighting)}</span>${s.props&&s.props.length?`<b>Реквизит</b><span>${s.props.map(esc).join(", ")}</span>`:""}</div>
+   ${s.image_prompt_full?`<details><summary>Промпт картинки (полный, как уходит в nano-banana)</summary><pre>${esc(s.image_prompt_full)}</pre><div style="margin-top:6px">${copyBtn(keep(s.image_prompt_full))}</div></details>`:""}
+   ${s.video_prompt?`<details><summary>Промпт видео (Kling / Seedance)</summary><pre>${esc(s.video_prompt)}</pre><div style="margin-top:6px">${copyBtn(keep(s.video_prompt))}</div></details>`:""}
+  </div></div>`}).join("");
+ const props=Object.entries(d.props).map(([k,p])=>`<div class="card"><h3 style="margin-top:0">${esc(p.name)}</h3><div class="cap">${esc(k)}</div><p style="font-size:14px">${esc(p.description)}</p></div>`).join("");
+ const curlImg=`curl -s https://api.reapi.ai/v1/images/generations \\
+  -H "Authorization: Bearer $REAPI_KEY" -H "Content-Type: application/json" \\
+  -d '{"model":"nano-banana-2.1","prompt":"<промпт кадра>","image_urls":["<публичная ссылка на референс>"],"aspect_ratio":"16:9","resolution":"2k"}'
+# → {"id":"...","status":"processing"}; дальше опрашивать:
+curl -s https://api.reapi.ai/v1/tasks/<id> -H "Authorization: Bearer $REAPI_KEY"
+# status: processing | completed | failed; результат в output.image_urls`;
+ const curlVid=`curl -s https://api.reapi.ai/v1/videos/generations \\
+  -H "Authorization: Bearer $REAPI_KEY" -H "Content-Type: application/json" \\
+  -d '{"model":"kling-3-0","prompt":"<промпт видео>","image_urls":["<первый кадр>","<последний кадр, необязательно>"],"duration":5,"mode":"std","sound":false}'
+# говорящий кадр (липсинк): model "doubao-seedance-2.0-official", image_with_roles: first_frame + audio_urls (mp3 озвучки)`;
+ const curlTts=`curl -s https://api.elevenlabs.io/v1/text-to-speech/${v.id} \\
+  -H "xi-api-key: $ELEVENLABS_KEY" -H "Content-Type: application/json" -o line.mp3 \\
+  -d '{"model_id":"eleven_v3","text":"[excited] Так-так-так-так… готово!","voice_settings":{"stability":0.0}}'`;
+ document.getElementById("app").innerHTML=`<div class="wrap">
+ <header class="top">${img(d.hero,"БубOkko")}<div><h1>БубOkko: всё для видео</h1><p>Пилот «Кружок с БубOkko», эп. 1 — сценарий, брендбук, промпты, голос, кадры и доступы. Обновлено ${esc(d.built)}.</p></div></header>
+ <nav id="nav"><a href="#how">Как сделать видео</a><a href="#keys">Ключ и голос</a><a href="#char">Персонаж и промпт</a><a href="#bible">Брендбук</a><a href="#script">Сценарий</a><a href="#edits">Правки и видео</a><a href="#board">Раскадровка</a><a href="#home">Квартира и реквизит</a></nav>
+
+ <section id="how"><h2>Как сделать видео</h2>
+ <div class="card soft"><ol class="steps">
+  <li><b>Образ.</b> В каждую картинку — референсы персонажа (раздел «Персонаж») и описание из промпта. Персонаж один и тот же во всех кадрах: три глаза в ряд, сине-фиолетовый мех (не розовый), лапки-варежки.</li>
+  <li><b>Сценарий → кадры.</b> Режиссёрский разбор по сценарию и правкам — раздел «Раскадровка»: 23 кадра первой половины, до «…вот, смотри».</li>
+  <li><b>Голос.</b> ElevenLabs, голос <code>${esc(v.id)}</code>, модель eleven_v3, теги эмоций в квадратных скобках ([excited], [laughs]) — их не произносит.</li>
+  <li><b>Опорные кадры.</b> reapi.ai, модель nano-banana-2.1 (запасная — doubao-seedream-5-0-pro). Каждый кадр проверяется глазами (или VLM) до видео: образ, реквизит, эмоция.</li>
+  <li><b>Видео.</b> Только из утверждённого кадра. Без речи — kling-3-0 (первый и последний кадр, 3–15 с). Говорит в кадр — doubao-seedance-2.0-official с mp3 озвучки. Фото-кадры — просто картинка с наездом камеры при монтаже.</li>
+  <li><b>Монтаж.</b> Склейка по порядку кадров, голос поверх, единый звук.</li>
+ </ol>
+ <p style="margin:8px 0 0;font-size:14px;color:var(--muted)">Агент, который делает всё это сам: приватный репозиторий <a href="https://github.com/essesum/video-agent">essesum/video-agent</a> — команды <code>plan → voices → keyframes → continuity → shoot → cut</code>.</p></div>
+ </section>
+
+ <section id="keys"><h2>Ключ и голос</h2>
+ <div class="grid big">
+  <div class="card"><h3 style="margin-top:0">reapi.ai — картинки и видео</h3>
+   <div class="copyrow"><code class="k" id="rk">••••••••••••••••••••</code><button class="btn ghost" id="show">Показать</button>${copyBtn(keep(d.reapi_key),"Скопировать ключ")}</div>
+   <p class="cap">База API: https://api.reapi.ai/v1 · Bearer-токен · баланс: GET /v1/balance (1 кредит = $0.001). Референсы — только публичные ссылки, base64 не принимает.</p></div>
+  <div class="card"><h3 style="margin-top:0">ElevenLabs — голос</h3>
+   <div class="copyrow"><code class="k">${esc(v.id)}</code>${copyBtn(keep(v.id),"Скопировать id")}</div>
+   <div class="kv" style="margin-top:10px"><b>Модель</b><span>${esc(v.model)} (запасная ${esc(v.fallback)})</span><b>Настройки v3</b><span>stability 0.0 (Creative — самый живой)</span><b>Настройки v2</b><span>stability 0.35 · similarity 0.8 · style 0.6 · speaker boost</span></div></div>
+ </div>
+ <h3>Примеры запросов</h3>
+ <div class="grid big"><div><pre>${esc(curlImg)}</pre></div><div><pre>${esc(curlVid)}</pre><pre style="margin-top:10px">${esc(curlTts)}</pre></div></div>
+ </section>
+
+ <section id="char"><h2>Персонаж и промпт</h2>
+ <h3>Референсы — всегда прикладывать</h3>
+ <div class="grid">${d.refs.map(r=>`<div>${img(r.img,r.name)}<div class="cap">${esc(r.name)}</div></div>`).join("")}</div>
+ <h3>Промпт персонажа (наш, выверен по брендбуку)</h3>
+ <pre>${esc(c.description)}</pre><div style="margin:6px 0">${copyBtn(keep(c.description))}</div>
+ <h3>Стиль</h3><pre>${esc(c.style)}</pre>
+ <h3>Характер в кадре</h3><pre>${esc(c.personality)}</pre>
+ <div class="grid big" style="margin-top:14px"><div class="card"><h3 style="margin-top:0">Всегда сохранять</h3><ul class="tight">${c.must_keep.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div class="card"><h3 style="margin-top:0">Брак (проверять на кадрах, в промпт не писать)</h3><ul class="tight">${c.forbidden.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+ <h3>Промпт из брендбука (стр. 49–50)</h3>
+ <pre>${esc(d.bible_prompt_pages.join("\n\n———\n\n"))}</pre>
+ ${c.brand_prompt?`<details><summary>Брендовый промпт целиком (как в библии)</summary><pre>${esc(c.brand_prompt)}</pre><div style="margin-top:6px">${copyBtn(keep(c.brand_prompt))}</div></details>`:""}
+ </section>
+
+ <section id="bible"><h2>Брендбук «Автобубография» — ${d.slides.length} слайдов</h2>
+ <div class="grid">${d.slides.map(s=>`<div>${img(s.img,"Слайд "+s.n)}<div class="cap">${s.n}</div></div>`).join("")}</div>
+ </section>
+
+ <section id="script"><h2>Сценарий</h2><div class="card text">${esc(d.script)}</div></section>
+
+ <section id="edits"><h2>Правки клиента и видео, к которым они относились</h2>
+ <div class="grid big">${d.videos.map(x=>`<div><video controls preload="none" playsinline data-m="${x.src}"></video><div class="cap">${esc(x.name)}</div></div>`).join("")}</div>
+ <h3>Комментарии</h3><div class="card text">${esc(d.edits)}</div></section>
+
+ <section id="board"><h2>Раскадровка: ${esc(sb.title||"")}</h2>
+ <p class="text" style="color:var(--muted)">${esc(sb.logline||"")} · формат ${esc(sb.aspect||"16:9")} · ${sb.shots.length} кадров. Кадры — черновые опорные картинки, ещё не утверждены; видео пока не делали.</p>
+ ${shots}</section>
+
+ <section id="home"><h2>Квартира и реквизит</h2>
+ <h3>Варианты квартиры</h3>
+ <div class="grid big">${d.variants.map(x=>`<div>${img(x.img,x.name)}<div class="cap">${esc(x.name)}</div></div>`).join("")}</div>
+ <h3>Реквизит — один вид во всех кадрах</h3><div class="grid">${props}</div></section>
+ </div>`;
+ document.getElementById("lock").remove();const app=document.getElementById("app");app.hidden=false;
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target;try{el.src=await media(el.dataset.m)}catch(x){}}),{rootMargin:"600px"});
+ app.querySelectorAll("[data-m]").forEach(el=>io.observe(el));
+ app.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard.writeText(store[b.dataset.copy]);const t=b.textContent;b.textContent="Скопировано";setTimeout(()=>b.textContent=t,1200)}
+  const z=e.target.closest("img.zoom");if(z&&z.src){const lb=document.getElementById("lb");lb.querySelector("img").src=z.src;lb.classList.add("on")}});
+ document.getElementById("lb").onclick=()=>document.getElementById("lb").classList.remove("on");
+ document.getElementById("show").onclick=e=>{const k=document.getElementById("rk");const on=k.dataset.on!=="1";k.textContent=on?d.reapi_key:"••••••••••••••••••••";k.dataset.on=on?"1":"0";e.target.textContent=on?"Скрыть":"Показать"};
+}
+</script>
+</body>
+</html>
