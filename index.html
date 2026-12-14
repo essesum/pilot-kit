@@ -73,7 +73,7 @@ ul.tight{margin:6px 0;padding-left:20px}ul.tight li{margin:3px 0}
 <div id="app" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-label="Картинка крупно"><img alt=""></div>
 <script>
-const SALT=Uint8Array.from(atob("yvP3ZfTbWUQSL+HSrh3Qog=="),c=>c.charCodeAt(0)),ITER=310000;
+const SALT=Uint8Array.from(atob("iymbUNt+sfs+kM4pXGgTLg=="),c=>c.charCodeAt(0)),ITER=310000;
 let KEY,D;
 async function derive(pw){const b=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:SALT,iterations:ITER,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["decrypt"])}
 async function open(url){const r=await fetch(url);if(!r.ok)throw new Error("fetch "+url);const buf=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},KEY,buf.slice(12))}
